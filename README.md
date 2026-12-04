@@ -38,6 +38,16 @@ bash run_gooseneck.sh
 
 Use a VNC viewer such as [MobaXterm](https://mobaxterm.mobatek.net/), [TigerVNC](https://tigervnc.org/), or another compatible client. Connect using the connection details shown for your running container.
 
+### Kubernetes
+
+After creating the student's Kubernetes pod and services, run the port-forward script from the `k8s` directory:
+
+```bash
+bash host-student.sh STUDENT_ID
+```
+
+Keep the command running, then connect your VNC viewer to `127.0.0.1:5901` for the student desktop or `127.0.0.1:5902` for the admin desktop. The VNC service is cluster-internal; port-forwarding makes the sessions available on your local machine.
+
 ### Default credentials
 
 | Account | Username | Password |

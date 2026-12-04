@@ -2,8 +2,20 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: student-${ID}
+  labels:
+    app: student-${ID}
 spec:
   containers:
     - name: student-${ID}
       image: student_img:latest
       imagePullPolicy: IfNotPresent
+      ports:
+        - name: ssh
+          containerPort: 22
+          protocol: TCP
+        - name: vnc-student
+          containerPort: 5901
+          protocol: TCP
+        - name: vnc-admin
+          containerPort: 5902
+          protocol: TCP
