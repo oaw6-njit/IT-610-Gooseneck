@@ -13,6 +13,9 @@ if [[ "$confirm_pod" != "y" ]]; then
     exit 0
 fi
 
+echo "Deleting pod for student $ID (Assuming it exists)  This may take a while..."
+echo "Please be patient."
+
 kubectl delete pod student-${ID} --ignore-not-found
 kubectl delete service ssh-${ID} --ignore-not-found
 kubectl delete service vnc-${ID} --ignore-not-found
@@ -23,6 +26,8 @@ kubectl delete service vnc-student-${ID} --ignore-not-found
 read -r -p "Delete the persistent volume claims for student ${ID}? This may permanently delete their data. (y/n): " confirm
 
 if [[ "$confirm" == "y" ]]; then
+    echo "Deleting volumes for student $ID (Assuming they exist). This may take a while..."
+    echo "Please be patient."
     kubectl delete pvc \
         home-data-${ID} \
         ssh-config-${ID} \
