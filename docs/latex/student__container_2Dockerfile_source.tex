@@ -1,0 +1,98 @@
+\doxysection{Dockerfile}
+\hypertarget{student__container_2Dockerfile_source}{}\label{student__container_2Dockerfile_source}\index{student\_container/Dockerfile@{student\_container/Dockerfile}}
+\mbox{\hyperlink{student__container_2Dockerfile}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ FROM\ ubuntu:24.04}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ RUN\ apt-\/get\ update\ \&\&\ apt-\/get\ install\ -\/y\ \(\backslash\)}
+\DoxyCodeLine{00004\ lxqt\ \(\backslash\)}
+\DoxyCodeLine{00005\ tigervnc-\/standalone-\/server\ \(\backslash\)}
+\DoxyCodeLine{00006\ tigervnc-\/common\ \(\backslash\)}
+\DoxyCodeLine{00007\ openssh-\/server\ \(\backslash\)}
+\DoxyCodeLine{00008\ dbus-\/x11\ \(\backslash\)}
+\DoxyCodeLine{00009\ x11-\/xserver-\/utils\ \(\backslash\)}
+\DoxyCodeLine{00010\ snapd\ \(\backslash\)}
+\DoxyCodeLine{00011\ xterm\ \(\backslash\)}
+\DoxyCodeLine{00012\ curl\ \(\backslash\)}
+\DoxyCodeLine{00013\ build-\/essential\ \(\backslash\)}
+\DoxyCodeLine{00014\ wget\ \(\backslash\)}
+\DoxyCodeLine{00015\ ca-\/certificates\ \(\backslash\)}
+\DoxyCodeLine{00016\ git\ \(\backslash\)}
+\DoxyCodeLine{00017\ unzip\ \(\backslash\)}
+\DoxyCodeLine{00018\ zip\ \(\backslash\)}
+\DoxyCodeLine{00019\ python3\ \(\backslash\)}
+\DoxyCodeLine{00020\ python3-\/pip\ \(\backslash\)}
+\DoxyCodeLine{00021\ python3-\/venv\ \(\backslash\)}
+\DoxyCodeLine{00022\ golang-\/go\ \(\backslash\)}
+\DoxyCodeLine{00023\ rustc\ \(\backslash\)}
+\DoxyCodeLine{00024\ cargo\ \(\backslash\)}
+\DoxyCodeLine{00025\ default-\/jdk\ \(\backslash\)}
+\DoxyCodeLine{00026\ nodejs\ \(\backslash\)}
+\DoxyCodeLine{00027\ npm\ \(\backslash\)}
+\DoxyCodeLine{00028\ git\ \(\backslash\)}
+\DoxyCodeLine{00029\ php\ \(\backslash\)}
+\DoxyCodeLine{00030\ postgresql\ \(\backslash\)}
+\DoxyCodeLine{00031\ mariadb-\/server\ \(\backslash\)}
+\DoxyCodeLine{00032\ vim\ \(\backslash\)}
+\DoxyCodeLine{00033\ neovim\ \(\backslash\)}
+\DoxyCodeLine{00034\ nano\ \(\backslash\)}
+\DoxyCodeLine{00035\ sudo\ \(\backslash\)}
+\DoxyCodeLine{00036\ openssh-\/client\ \(\backslash\)}
+\DoxyCodeLine{00037\ nginx\ \(\backslash\)}
+\DoxyCodeLine{00038\ net-\/tools\ \(\backslash\)}
+\DoxyCodeLine{00039\ iputils-\/ping\ \(\backslash\)}
+\DoxyCodeLine{00040\ wireshark\ \(\backslash\)}
+\DoxyCodeLine{00041\ nmap\ \(\backslash\)}
+\DoxyCodeLine{00042\ gfortran\ \(\backslash\)}
+\DoxyCodeLine{00043\ python3-\/pandas\ \(\backslash\)}
+\DoxyCodeLine{00044\ python3-\/numpy\ \(\backslash\)}
+\DoxyCodeLine{00045\ python3-\/matplotlib\ \(\backslash\)}
+\DoxyCodeLine{00046\ python3-\/scipy\ \(\backslash\)}
+\DoxyCodeLine{00047\ libreoffice\ \(\backslash\)}
+\DoxyCodeLine{00048\ gimp\ \(\backslash\)}
+\DoxyCodeLine{00049\ inkscape\ \(\backslash\)}
+\DoxyCodeLine{00050\ tcpdump\ \(\backslash\)}
+\DoxyCodeLine{00051\ iproute2\ \(\backslash\)}
+\DoxyCodeLine{00052\ openssl\ \(\backslash\)}
+\DoxyCodeLine{00053\ falkon\ \(\backslash\)}
+\DoxyCodeLine{00054\ \&\&\ apt-\/get\ clean}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ RUN\ mkdir\ -\/p\ /var/run/sshd}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ RUN\ echo\ \textcolor{stringliteral}{"{}root:rootpass"{}}\ |\ chpasswd}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ RUN\ useradd\ -\/m\ -\/s\ /bin/bash\ admin\ \&\&\ \(\backslash\)}
+\DoxyCodeLine{00061\ \ \ \ \ echo\ \textcolor{stringliteral}{"{}admin:adminpass"{}}\ |\ chpasswd\ \&\&\ \(\backslash\)}
+\DoxyCodeLine{00062\ \ \ \ \ usermod\ -\/aG\ sudo\ admin}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ RUN\ useradd\ -\/m\ -\/s\ /bin/bash\ student\ \&\&\ \(\backslash\)}
+\DoxyCodeLine{00065\ \ \ \ \ echo\ \textcolor{stringliteral}{"{}student:studentpass"{}}\ |\ chpasswd}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ RUN\ mkdir\ -\/p\ /var/www/html\ \&\&\ \(\backslash\)}
+\DoxyCodeLine{00068\ chown\ -\/R\ student:student\ /var/www/html}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ RUN\ cat\ >\ /etc/sudoers.d/lab-\/users\ <<\textcolor{stringliteral}{'EOF'}}
+\DoxyCodeLine{00071\ Cmnd\_Alias\ NGINX\_CMDS\ =\ \(\backslash\)}
+\DoxyCodeLine{00072\ /etc/init.d/nginx\ start,\ \(\backslash\)}
+\DoxyCodeLine{00073\ /etc/init.d/nginx\ stop,\ \(\backslash\)}
+\DoxyCodeLine{00074\ /etc/init.d/nginx\ restart,\ \(\backslash\)}
+\DoxyCodeLine{00075\ /etc/init.d/nginx\ reload,\ \(\backslash\)}
+\DoxyCodeLine{00076\ /etc/init.d/nginx\ status}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ admin\ ALL=(ALL:ALL)\ ALL}
+\DoxyCodeLine{00079\ student\ ALL=(root)\ NGINX\_CMDS}
+\DoxyCodeLine{00080\ EOF}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ RUN\ chmod\ 440\ /etc/sudoers.d/lab-\/users}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ COPY\ sshd\_config\ /etc/ssh/sshd\_config}
+\DoxyCodeLine{00085\ COPY\ entrypoint.sh\ /usr/local/bin/entrypoint.sh}
+\DoxyCodeLine{00086\ COPY\ index.html\ /var/www/html/index.html}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ RUN\ chmod\ +x\ /usr/local/bin/entrypoint.sh}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ EXPOSE\ 22\ 5901\ 5902}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ ENTRYPOINT\ [\textcolor{stringliteral}{"{}/usr/local/bin/entrypoint.sh"{}}]}
+
+\end{DoxyCode}

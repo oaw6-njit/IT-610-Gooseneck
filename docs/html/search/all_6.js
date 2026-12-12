@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['installed_20environment_0',['Installed environment',['../md_student__container_2dockerfile.html#autotoc_md1',1,'']]],
-  ['installed_20programs_1',['Installed programs',['../index.html#autotoc_md17',1,'']]]
+  ['host_5fk8s_5fgooseneck_2esh_0',['host_k8s_gooseneck.sh',['../host__k8s__gooseneck_8sh.html',1,'']]]
 ];

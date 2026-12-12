@@ -26,15 +26,30 @@ var NAVTREE =
 [
   [ "IT 610 - Gooseneck", "index.html", [
     [ "Gooseneck Student Container", "index.html", "index" ],
+    [ "Gooseneck Kubernetes Pod Manifest", "md_k8s_2pods.html", [
+      [ "Resources", "md_k8s_2pods.html#autotoc_md1", null ],
+      [ "Container ports", "md_k8s_2pods.html#autotoc_md2", null ],
+      [ "Storage status", "md_k8s_2pods.html#autotoc_md3", null ]
+    ] ],
+    [ "Gooseneck Kubernetes Services Manifest", "md_k8s_2services.html", [
+      [ "SSH service", "md_k8s_2services.html#autotoc_md5", null ],
+      [ "VNC service", "md_k8s_2services.html#autotoc_md6", null ],
+      [ "Service lifecycle", "md_k8s_2services.html#autotoc_md7", null ]
+    ] ],
+    [ "Gooseneck Kubernetes Volumes Manifest", "md_k8s_2volumes.html", [
+      [ "Persistent volume claims", "md_k8s_2volumes.html#autotoc_md9", null ],
+      [ "Storage lifecycle", "md_k8s_2volumes.html#autotoc_md10", null ],
+      [ "Pod attachment status", "md_k8s_2volumes.html#autotoc_md11", null ]
+    ] ],
     [ "Gooseneck Student Container Dockerfile", "md_student__container_2dockerfile.html", [
-      [ "Installed environment", "md_student__container_2dockerfile.html#autotoc_md1", null ],
-      [ "Accounts and web root", "md_student__container_2dockerfile.html#autotoc_md2", null ],
-      [ "Sudo permissions", "md_student__container_2dockerfile.html#autotoc_md3", null ],
-      [ "Configuration and startup", "md_student__container_2dockerfile.html#autotoc_md4", null ],
-      [ "Exposed ports", "md_student__container_2dockerfile.html#autotoc_md5", null ],
-      [ "Build and run", "md_student__container_2dockerfile.html#autotoc_md6", null ],
-      [ "Stop a container", "md_student__container_2dockerfile.html#autotoc_md7", null ],
-      [ "Delete a container", "md_student__container_2dockerfile.html#autotoc_md8", null ]
+      [ "Installed environment", "md_student__container_2dockerfile.html#autotoc_md22", null ],
+      [ "Accounts and web root", "md_student__container_2dockerfile.html#autotoc_md23", null ],
+      [ "Sudo permissions", "md_student__container_2dockerfile.html#autotoc_md24", null ],
+      [ "Configuration and startup", "md_student__container_2dockerfile.html#autotoc_md25", null ],
+      [ "Exposed ports", "md_student__container_2dockerfile.html#autotoc_md26", null ],
+      [ "Build and run", "md_student__container_2dockerfile.html#autotoc_md27", null ],
+      [ "Stop a container", "md_student__container_2dockerfile.html#autotoc_md28", null ],
+      [ "Delete a container", "md_student__container_2dockerfile.html#autotoc_md29", null ]
     ] ],
     [ "Files", "files.html", [
       [ "File List", "files.html", "files_dup" ]
@@ -44,8 +59,9 @@ var NAVTREE =
 
 var NAVTREEINDEX =
 [
-"_dockerfile.html"
+"Dockerfile.html"
 ];
 
-var SYNCONMSG = 'click to disable panel synchronisation';
-var SYNCOFFMSG = 'click to enable panel synchronisation';
+var SYNCONMSG = 'click to disable panel synchronization';
+var SYNCOFFMSG = 'click to enable panel synchronization';
+var LISTOFALLMEMBERS = 'List of all members';

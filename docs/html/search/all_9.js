@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['quick_20start_0',['Quick start',['../index.html#autotoc_md12',1,'']]]
+  ['lifecycle_0',['lifecycle',['../md_k8s_2services.html#autotoc_md7',1,'Service lifecycle'],['../md_k8s_2volumes.html#autotoc_md10',1,'Storage lifecycle']]]
 ];

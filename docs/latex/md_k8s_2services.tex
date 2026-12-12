@@ -1,0 +1,34 @@
+\chapter{Gooseneck Kubernetes Services Manifest }
+\hypertarget{md_k8s_2services}{}\label{md_k8s_2services}\index{Gooseneck Kubernetes Services Manifest@{Gooseneck Kubernetes Services Manifest}}
+\label{md_k8s_2services_autotoc_md4}%
+\Hypertarget{md_k8s_2services_autotoc_md4}%
+
+
+This manifest defines two Kubernetes services for a student identified by {\ttfamily \$\{UCID\}}. The {\ttfamily \doxylink{create__k8s__gooseneck_8sh}{create\+\_\+k8s\+\_\+gooseneck.\+sh}} script substitutes the UCID and applies the generated manifest.\hypertarget{md_k8s_2services_autotoc_md5}{}\doxysection{\texorpdfstring{SSH service}{SSH service}}\label{md_k8s_2services_autotoc_md5}
+The {\ttfamily ssh-\/\$\{UCID\}} service exposes SSH from the student pod.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Setting  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Value  \\
+Service name  &{\ttfamily ssh-\/\$\{UCID\}}  \\
+Selector  &{\ttfamily app\+: student-\/\$\{UCID\}}  \\
+Service port  &22  \\
+Container target port  &22  \\
+\end{DoxyTable}
+
+
+The {\ttfamily ssh} service selects the pod with the matching {\ttfamily app} label and forwards TCP traffic to port 22 inside the container.\hypertarget{md_k8s_2services_autotoc_md6}{}\doxysection{\texorpdfstring{VNC service}{VNC service}}\label{md_k8s_2services_autotoc_md6}
+The {\ttfamily vnc-\/\$\{UCID\}} service exposes both VNC sessions from the student pod.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Setting  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Value  \\
+Service name  &{\ttfamily vnc-\/\$\{UCID\}}  \\
+Selector  &{\ttfamily app\+: student-\/\$\{UCID\}}  \\
+Student VNC port  &5901  \\
+Administrator VNC port  &5902  \\
+\end{DoxyTable}
+
+
+The service maps port 5901 to the {\ttfamily vnc-\/student} container port and port 5902 to the {\ttfamily vnc-\/admin} container port. Services are cluster-\/internal by default, so {\ttfamily \doxylink{host__k8s__gooseneck_8sh}{host\+\_\+k8s\+\_\+gooseneck.\+sh}} uses {\ttfamily kubectl port-\/forward} to access ports 5901 and 5902 on the local machine.\hypertarget{md_k8s_2services_autotoc_md7}{}\doxysection{\texorpdfstring{Service lifecycle}{Service lifecycle}}\label{md_k8s_2services_autotoc_md7}
+The {\ttfamily \doxylink{delete__k8s__gooseneck_8sh}{delete\+\_\+k8s\+\_\+gooseneck.\+sh}} script removes the SSH and VNC services along with the student pod. It also includes checks for older or alternate service names that may exist from an earlier configuration. 

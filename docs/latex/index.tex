@@ -1,25 +1,26 @@
-\chapter{Gooseneck Student Container}
+\chapter{Gooseneck Student Container }
 \hypertarget{index}{}\label{index}\index{Gooseneck Student Container@{Gooseneck Student Container}}
-\label{index_md__r_e_a_d_m_e}%
-\Hypertarget{index_md__r_e_a_d_m_e}%
+\label{index_md_README}%
+\Hypertarget{index_md_README}%
 
 
-This README was created using Microsoft Copilot.
+This README was created using Microsoft Copilot. Link to Trello board here\+: \href{https://trello.com/b/ZcmckTP2/it-610-project-gooseneck}{\texttt{https\+://trello.\+com/b/\+Zcmck\+TP2/it-\/610-\/project-\/gooseneck}}
 
-Gooseneck is a lightweight student lab environment packaged in a container and accessed through a VNC viewer.\hypertarget{index_autotoc_md10}{}\doxysection{\texorpdfstring{Overview}{Overview}}\label{index_autotoc_md10}
-This project provides a containerized student workspace that can be built, launched, and connected to remotely. It is designed for a classroom or lab environment where students need a consistent desktop environment with preconfigured access.\hypertarget{index_autotoc_md11}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{index_autotoc_md11}
+Gooseneck is a lightweight student lab environment packaged in a container and accessed through a VNC viewer.\hypertarget{index_autotoc_md13}{}\doxysection{\texorpdfstring{Overview}{Overview}}\label{index_autotoc_md13}
+This project provides a containerized student workspace that can be built, launched, and connected to remotely. It is designed for a classroom or lab environment where students need a consistent desktop environment with preconfigured access.\hypertarget{index_autotoc_md14}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{index_autotoc_md14}
 Before getting started, make sure you have\+:
 
 
 \begin{DoxyItemize}
 \item A Linux-\/based environment or compatible shell
-\item Access to a VNC client such as \href{https://mobaxterm.mobatek.net/}{\texttt{ Moba\+Xterm}} or \href{https://tigervnc.org/}{\texttt{ Tiger\+VNC}}
+\item Access to a VNC client such as \href{https://mobaxterm.mobatek.net/}{\texttt{Moba\+Xterm}} or \href{https://tigervnc.org/}{\texttt{Tiger\+VNC}}
 \item Docker or the project’s required container tooling available on your system
-\end{DoxyItemize}\hypertarget{index_autotoc_md12}{}\doxysection{\texorpdfstring{Quick start}{Quick start}}\label{index_autotoc_md12}
+\end{DoxyItemize}\hypertarget{index_autotoc_md15}{}\doxysection{\texorpdfstring{Running containers in Docker}{Running containers in Docker}}\label{index_autotoc_md15}
+The Docker scripts create one container for each UCID and save environment data in Docker volumes. Run these scripts from the {\ttfamily student\+\_\+container} directory.
+
 
 \begin{DoxyEnumerate}
-\item Open a terminal and navigate to the {\ttfamily student\+\_\+container} directory.
-\item Build the container\+:
+\item Navigate to the {\ttfamily student\+\_\+container} directory and build the image\+:
 \end{DoxyEnumerate}
 
 
@@ -30,9 +31,20 @@ Before getting started, make sure you have\+:
 \end{DoxyCode}
 
 
+This creates a local Docker image named {\ttfamily student\+\_\+img}. Build output is saved to {\ttfamily logs/build/student\+\_\+img.\+log}.
+
+To rebuild without using cached Docker layers\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash\ build\_gooseneck.sh\ -\/-\/no-\/cache}
+
+\end{DoxyCode}
+
+
 
 \begin{DoxyEnumerate}
-\item Start the container. When prompted, enter your UCID\+:
+\item Create or start a student container\+:
 \end{DoxyEnumerate}
 
 
@@ -42,46 +54,166 @@ Before getting started, make sure you have\+:
 \end{DoxyCode}
 
 
+Enter the student\textquotesingle{}s UCID when prompted. The script restarts the container if it is running, starts it if it is stopped, or creates it if it does not exist.
 
-\begin{DoxyEnumerate}
-\item Connect to the container using your VNC client.
-\end{DoxyEnumerate}\hypertarget{index_autotoc_md13}{}\doxysection{\texorpdfstring{Connect with VNC}{Connect with VNC}}\label{index_autotoc_md13}
-Use a VNC viewer such as \href{https://mobaxterm.mobatek.net/}{\texttt{ Moba\+Xterm}}, \href{https://tigervnc.org/}{\texttt{ Tiger\+VNC}}, or another compatible client. Connect using the connection details shown for your running container.\hypertarget{index_autotoc_md14}{}\doxysubsection{\texorpdfstring{Default credentials}{Default credentials}}\label{index_autotoc_md14}
-\tabulinesep=1mm
-\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
-\hline
-\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Account   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Username   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Password    }\\\cline{1-3}
-\endfirsthead
-\hline
-\endfoot
-\hline
-\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Account   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Username   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Password    }\\\cline{1-3}
-\endhead
-Student   &{\ttfamily student}   &{\ttfamily studentpass}    \\\cline{1-3}
-Admin   &{\ttfamily admin}   &{\ttfamily adminpass}    \\\cline{1-3}
-Root   &{\ttfamily root}   &{\ttfamily rootpass}   \\\cline{1-3}
-\end{longtabu}
-\hypertarget{index_autotoc_md15}{}\doxysection{\texorpdfstring{Stop the container}{Stop the container}}\label{index_autotoc_md15}
-To stop an existing container, run\+:
+The Docker run script maps these host ports\+:
+
+
+\begin{DoxyTable}{4}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Address  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Username  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Password  \\
+Student VNC  &{\ttfamily 127.\+0.\+0.\+1\+:5901}  &{\ttfamily student}  &{\ttfamily studentpass}  \\
+Admin VNC  &{\ttfamily 127.\+0.\+0.\+1\+:5902}  &{\ttfamily admin}  &{\ttfamily adminpass}  \\
+SSH VNC  &{\ttfamily 127.\+0.\+0.\+1\+:2222}  &{\ttfamily root}  &{\ttfamily rootpass}  \\
+\end{DoxyTable}
+
+
+Only one container can use the fixed host ports at a time.\hypertarget{index_autotoc_md16}{}\doxysubsection{\texorpdfstring{Stop a Docker container}{Stop a Docker container}}\label{index_autotoc_md16}
+From {\ttfamily student\+\_\+container}, run\+:
 
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{bash\ stop\_gooseneck.sh}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md16}{}\doxysection{\texorpdfstring{Delete the container}{Delete the container}}\label{index_autotoc_md16}
-The container must be stopped before it can be deleted. This script can also remove associated volumes; deleting those volumes removes stored data.
+
+
+Enter the UCID used when creating the container.\hypertarget{index_autotoc_md17}{}\doxysubsection{\texorpdfstring{Delete a Docker container}{Delete a Docker container}}\label{index_autotoc_md17}
+Stop the container first, then run\+:
 
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{bash\ delete\_gooseneck.sh}
 
 \end{DoxyCode}
-\hypertarget{index_autotoc_md17}{}\doxysection{\texorpdfstring{Installed programs}{Installed programs}}\label{index_autotoc_md17}
-The list of installed applications and versions is still being documented. Add the software list here once it is finalized.\hypertarget{index_autotoc_md18}{}\doxysection{\texorpdfstring{Planned updates}{Planned updates}}\label{index_autotoc_md18}
 
-\begin{DoxyItemize}
-\item Document installed programs and versions
-\item Add container-\/specific VNC connection details
-\item Include troubleshooting guidance 
-\end{DoxyItemize}
+
+The script asks for the UCID and confirmation before deleting the container. It also asks whether to delete the container\textquotesingle{}s named volumes. Deleting volumes permanently removes the stored student data.\hypertarget{index_autotoc_md18}{}\doxysection{\texorpdfstring{Using Kubernetes to create student pods}{Using Kubernetes to create student pods}}\label{index_autotoc_md18}
+The Kubernetes scripts create pods, services, and persistent volume claims for each UCID. Run these scripts from the {\ttfamily k8s} directory and make sure {\ttfamily kubectl}, {\ttfamily envsubst}, and the {\ttfamily student\+\_\+img\+:latest} image are available to the cluster.
+
+
+\begin{DoxyEnumerate}
+\item Build the image and make it available to your Kubernetes nodes\+:
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ student\_container}
+\DoxyCodeLine{bash\ build\_gooseneck.sh}
+
+\end{DoxyCode}
+
+
+The exact image-\/loading command depends on the Kubernetes distribution. For a local Docker-\/based cluster, the image must be built or loaded so that cluster nodes can use {\ttfamily student\+\_\+img\+:latest}.
+
+
+\begin{DoxyEnumerate}
+\item Navigate to the Kubernetes scripts\+:
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ ../k8s}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyEnumerate}
+\item Create the pod, services, and associated volumes\+:
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash\ create\_k8s\_gooseneck.sh\ <UCID>}
+
+\end{DoxyCode}
+
+
+Replace {\ttfamily \texorpdfstring{$<$}{<}UCID\texorpdfstring{$>$}{>}} with a cluster-\/safe identifier containing no spaces. The script creates resources for {\ttfamily student-\/\texorpdfstring{$<$}{<}UCID\texorpdfstring{$>$}{>}} and applies any missing volumes, pod, and service manifests. Kubernetes reports that an existing resource is unchanged rather than creating a duplicate.
+
+
+\begin{DoxyEnumerate}
+\item Forward the VNC ports from the cluster to the local machine\+:
+\end{DoxyEnumerate}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash\ host\_k8s\_gooseneck.sh\ <UCID>}
+
+\end{DoxyCode}
+
+
+Keep this command running while using VNC. It exposes\+:
+
+
+\begin{DoxyTable}{4}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Service  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Address  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Username  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Password  \\
+Student VNC  &{\ttfamily 127.\+0.\+0.\+1\+:5901}  &{\ttfamily student}  &{\ttfamily studentpass}  \\
+Admin VNC  &{\ttfamily 127.\+0.\+0.\+1\+:5902}  &{\ttfamily admin}  &{\ttfamily adminpass}  \\
+\end{DoxyTable}
+
+
+Press {\ttfamily Ctrl+C} to stop port forwarding. This does not stop or delete the pod.\hypertarget{index_autotoc_md19}{}\doxysubsection{\texorpdfstring{Delete a Kubernetes student environment}{Delete a Kubernetes student environment}}\label{index_autotoc_md19}
+From the {\ttfamily k8s} directory, run\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bash\ delete\_k8s\_gooseneck.sh\ <UCID>}
+
+\end{DoxyCode}
+
+
+The script prompts before deleting the pod and services, then separately prompts before deleting the persistent volume claims. Confirming volume deletion permanently removes the student\textquotesingle{}s stored data.\hypertarget{index_autotoc_md20}{}\doxysection{\texorpdfstring{Installed Packages}{Installed Packages}}\label{index_autotoc_md20}
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Package  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily build-\/essential}  &Installs common C/\+C++ compilers and build tools.  \\
+{\ttfamily ca-\/certificates}  &Provides trusted certificate authorities for secure network connections.  \\
+{\ttfamily cargo}  &Rust package manager and build tool.  \\
+{\ttfamily curl}  &Transfers data from servers using command-\/line HTTP and other protocols.  \\
+{\ttfamily dbus-\/x11}  &Provides D-\/\+Bus integration for X11 desktop sessions.  \\
+{\ttfamily default-\/jdk}  &Installs the default Java development kit.  \\
+{\ttfamily falkon}  &Lightweight Qt-\/based web browser.  \\
+{\ttfamily gfortran}  &GNU Fortran compiler.  \\
+{\ttfamily gimp}  &Raster image editor for tasks such as photo editing and graphic creation.  \\
+{\ttfamily git}  &Distributed source control system.  \\
+{\ttfamily golang-\/go}  &Go programming language toolchain.  \\
+{\ttfamily inkscape}  &Vector graphics editor.  \\
+{\ttfamily iproute2}  &Network configuration and diagnostic tools, including {\ttfamily ip} and {\ttfamily ss}.  \\
+{\ttfamily iputils-\/ping}  &Sends ICMP echo requests to test network connectivity.  \\
+{\ttfamily libreoffice}  &Office productivity suite for documents, spreadsheets, and presentations.  \\
+{\ttfamily lxqt}  &Lightweight desktop environment for the graphical workspace.  \\
+{\ttfamily mariadb-\/server}  &Maria\+DB relational database server.  \\
+{\ttfamily nano}  &Simple terminal-\/based text editor.  \\
+{\ttfamily neovim}  &Modern, extensible terminal-\/based text editor.  \\
+{\ttfamily net-\/tools}  &Classic networking utilities such as {\ttfamily ifconfig} and {\ttfamily netstat}.  \\
+{\ttfamily nginx}  &High-\/performance web server, reverse proxy, and static file server.  \\
+{\ttfamily nmap}  &Network discovery and security scanning tool.  \\
+{\ttfamily nodejs}  &Java\+Script runtime for server-\/side and command-\/line applications.  \\
+{\ttfamily npm}  &Package manager for Node.\+js libraries and applications.  \\
+{\ttfamily openssh-\/client}  &SSH client tools for remote login and file transfer.  \\
+{\ttfamily openssh-\/server}  &SSH server for remote access on port 22.  \\
+{\ttfamily openssl}  &Cryptographic library and command-\/line tools for certificates and encryption.  \\
+{\ttfamily php}  &PHP scripting language and command-\/line runtime.  \\
+{\ttfamily postgresql}  &Postgre\+SQL relational database server.  \\
+{\ttfamily python3}  &Python programming language runtime.  \\
+{\ttfamily python3-\/matplotlib}  &Python library for charts and other data visualizations.  \\
+{\ttfamily python3-\/numpy}  &Python library for arrays and numerical computing.  \\
+{\ttfamily python3-\/pandas}  &Python library for tabular data analysis and manipulation.  \\
+{\ttfamily python3-\/pip}  &Python package installer.  \\
+{\ttfamily python3-\/scipy}  &Python library for scientific and technical computing.  \\
+{\ttfamily python3-\/venv}  &Tools for creating isolated Python virtual environments.  \\
+{\ttfamily rustc}  &Rust programming language compiler.  \\
+{\ttfamily snapd}  &Service and command-\/line tools for installing Snap packages.  \\
+{\ttfamily sudo}  &Runs commands with elevated privileges as permitted by sudo policy.  \\
+{\ttfamily tcpdump}  &Captures and analyzes network packets from the command line.  \\
+{\ttfamily tigervnc-\/common}  &Shared components used by Tiger\+VNC clients and servers.  \\
+{\ttfamily tigervnc-\/standalone-\/server}  &Tiger\+VNC server that provides remote graphical desktops.  \\
+{\ttfamily unzip}  &Extracts files from ZIP archives.  \\
+{\ttfamily vim}  &Modal terminal-\/based text editor.  \\
+{\ttfamily wget}  &Downloads files from web and FTP servers.  \\
+{\ttfamily wireshark}  &Network protocol analyzer for inspecting captured traffic.  \\
+{\ttfamily x11-\/xserver-\/utils}  &Utilities for configuring X11 sessions and display settings.  \\
+{\ttfamily xterm}  &Basic terminal emulator for the X11 desktop.  \\
+{\ttfamily zip}  &Creates and updates ZIP archives.  \\
+\end{DoxyTable}

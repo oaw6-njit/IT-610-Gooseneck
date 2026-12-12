@@ -1,0 +1,29 @@
+\chapter{Gooseneck Kubernetes Pod Manifest }
+\hypertarget{md_k8s_2pods}{}\label{md_k8s_2pods}\index{Gooseneck Kubernetes Pod Manifest@{Gooseneck Kubernetes Pod Manifest}}
+\label{md_k8s_2pods_autotoc_md0}%
+\Hypertarget{md_k8s_2pods_autotoc_md0}%
+
+
+This manifest creates the Gooseneck pod for a student identified by {\ttfamily \$\{UCID\}}. The {\ttfamily \doxylink{create__k8s__gooseneck_8sh}{create\+\_\+k8s\+\_\+gooseneck.\+sh}} script substitutes the UCID and applies the generated manifest.\hypertarget{md_k8s_2pods_autotoc_md1}{}\doxysection{\texorpdfstring{Resources}{Resources}}\label{md_k8s_2pods_autotoc_md1}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Setting  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Value  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+API  &{\ttfamily v1}  &Kubernetes core API version.  \\
+Kind  &{\ttfamily Pod}  &Creates a single pod containing the student environment.  \\
+Pod name  &{\ttfamily student-\/\$\{UCID\}}  &Unique pod name for the student UCID.  \\
+Label  &{\ttfamily app\+: student-\/\$\{UCID\}}  &Associates the pod with matching services.  \\
+Container name  &{\ttfamily student-\/\$\{UCID\}}  &Name assigned to the container inside the pod.  \\
+Image  &{\ttfamily student\+\_\+img\+:latest}  &Gooseneck student container image.  \\
+\end{DoxyTable}
+\hypertarget{md_k8s_2pods_autotoc_md2}{}\doxysection{\texorpdfstring{Container ports}{Container ports}}\label{md_k8s_2pods_autotoc_md2}
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Port name  &\SetCell{r,bg=\tableheadbgcolor,font=\bfseries}Container port  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Purpose  \\
+{\ttfamily ssh}  &\SetCell{r}22  &SSH access to the student environment.  \\
+{\ttfamily vnc-\/student}  &\SetCell{r}5901  &Student desktop VNC session.  \\
+{\ttfamily vnc-\/admin}  &\SetCell{r}5902  &Administrator desktop VNC session.  \\
+\end{DoxyTable}
+
+
+The pod uses {\ttfamily image\+Pull\+Policy\+: If\+Not\+Present}, so Kubernetes uses a local copy of {\ttfamily student\+\_\+img\+:latest} when one is available and otherwise attempts to pull it according to the configured cluster image registry settings.\hypertarget{md_k8s_2pods_autotoc_md3}{}\doxysection{\texorpdfstring{Storage status}{Storage status}}\label{md_k8s_2pods_autotoc_md3}
+The manifest does not currently add {\ttfamily volumes} or {\ttfamily volume\+Mounts} entries. The PVCs created by \href{volumes.yml}{\texttt{{\ttfamily volumes.\+yml}}} are therefore not mounted by this pod yet. Update this manifest with matching volume and mount names before relying on persistent storage inside Kubernetes. 
