@@ -1,6 +1,6 @@
 #!/bin/bash
 
-## @file delete-k8s-gooseneck.sh
+## @file host-k8s-gooseneck.sh
 ## @brief Forward local VNC ports to a student's Kubernetes environment.
 ## @details Keeps kubectl port-forward active for the student VNC service and
 ##          exposes both student and administrator VNC sessions on localhost.
